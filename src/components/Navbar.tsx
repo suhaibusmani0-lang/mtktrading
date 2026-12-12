@@ -22,12 +22,14 @@ export function Navbar() {
     }
   };
 
-  const leftLinks = [
-    { href: "/shop", label: "Collections" },
-    { href: "/shop?category=Bridal+%26+Formals", label: "Bridal" },
-    { href: "/shop?category=Luxury+Chiffon", label: "Chiffon" },
+  const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/shop", label: "All Collections" },
+    { href: "/shop?category=Bridal+%26+Formals", label: "Bridal & Formals" },
+    { href: "/shop?category=Luxury+Chiffon", label: "Luxury Chiffon" },
     { href: "/shop?category=Lawn+Pret", label: "Lawn Pret" },
-    { href: "/shop?category=Velvet+Edit", label: "Velvet" },
+    { href: "/shop?category=Velvet+Edit", label: "Velvet Edit" },
+    { href: "/shop?category=Festive+Pret", label: "Festive Pret" },
   ];
 
   return (
@@ -38,8 +40,9 @@ export function Navbar() {
         <span className="font-semibold text-[#C5A059]">MKT10</span>
       </div>
 
-      <div className="relative mx-auto flex min-h-[76px] max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:grid lg:grid-cols-3 lg:px-8">
-        {/* Left: Mobile Menu / Desktop Links */}
+      {/* Main Header Row: Dead-Center Large Crest Logo */}
+      <div className="relative mx-auto flex min-h-[88px] max-w-7xl items-center justify-between px-4 py-2 sm:min-h-[104px] sm:px-6 lg:px-8">
+        {/* Left: Mobile Menu Toggle / Desktop Atelier Tag */}
         <div className="flex items-center">
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -49,33 +52,31 @@ export function Navbar() {
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
 
-          <nav className="hidden items-center gap-6 lg:flex">
-            {leftLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#2A2622] transition hover:text-[#9E7B3B]"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+          <div className="hidden items-center gap-2.5 lg:flex">
+            <span className="h-[1px] w-6 bg-[#C5A059]" />
+            <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#8B7D6B]">
+              Pakistani Couture House
+            </span>
+          </div>
         </div>
 
-        {/* Center: Prominent MKT Trading Crest Logo (dead-center on mobile & desktop) */}
-        <div className="pointer-events-none absolute inset-x-0 flex justify-center lg:pointer-events-auto lg:static">
-          <Link href="/" className="pointer-events-auto group flex items-center justify-center py-0.5">
+        {/* Center: Large, Commanding MKT Trading Logo (dead-center on mobile & desktop) */}
+        <div className="pointer-events-none absolute inset-x-0 flex justify-center">
+          <Link
+            href="/"
+            className="pointer-events-auto group flex items-center justify-center overflow-hidden"
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo.png"
               alt="MKT Trading"
-              className="h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-16 lg:h-20"
+              className="h-20 w-auto scale-[1.22] object-contain transition-transform duration-300 group-hover:scale-[1.26] sm:h-24 lg:h-28"
             />
           </Link>
         </div>
 
         {/* Right: Search, Admin, Account, Bag */}
-        <div className="flex items-center justify-end gap-2 sm:gap-4">
+        <div className="z-10 flex items-center gap-1.5 sm:gap-3.5">
           <button
             onClick={() => setSearchOpen(!searchOpen)}
             aria-label="Search"
@@ -107,7 +108,7 @@ export function Navbar() {
           <button
             onClick={() => setIsCartOpen(true)}
             aria-label="Open Shopping Bag"
-            className="flex items-center gap-2 border border-[#141210] bg-[#141210] px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#C5A059] transition hover:bg-white hover:text-[#141210]"
+            className="flex items-center gap-2 border border-[#141210] bg-[#141210] px-3 py-2 text-[10px] font-medium uppercase tracking-[0.18em] text-[#C5A059] transition hover:bg-white hover:text-[#141210] sm:px-4 sm:text-[11px]"
           >
             <ShoppingBag className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Bag</span>
@@ -115,6 +116,21 @@ export function Navbar() {
           </button>
         </div>
       </div>
+
+      {/* Desktop Second-Tier Editorial Navigation */}
+      <nav className="hidden border-t border-[#F0EAE0] bg-[#FAF8F4]/70 lg:block">
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-8 px-6 py-3">
+          {navLinks.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              className="whitespace-nowrap border-b border-transparent pb-0.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#2A2622] transition hover:border-[#C5A059] hover:text-[#9E7B3B]"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
 
       {/* Expandable Search Bar */}
       {searchOpen && (
@@ -142,7 +158,7 @@ export function Navbar() {
       {mobileOpen && (
         <div className="border-t border-[#E5DEC9] bg-[#FAF8F4] px-6 py-5 lg:hidden">
           <div className="flex flex-col gap-3.5">
-            {leftLinks.map((link) => (
+            {navLinks.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
