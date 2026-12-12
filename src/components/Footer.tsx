@@ -36,17 +36,17 @@ export function Footer() {
   return (
     <footer className="border-t border-[#C5A059]/40 bg-[#11100E] text-[#E5DEC9]">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-12 lg:px-8">
-        {/* Brand Column with crisp visible logo */}
+        {/* Brand Column with large transparent-bg logo */}
         <div className="md:col-span-4">
-          <Link href="/" className="inline-block bg-white px-4 py-3">
+          <Link href="/" className="inline-block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo.png"
               alt="MKT Trading"
-              className="h-20 w-auto object-contain"
+              className="h-32 w-auto object-contain sm:h-36"
             />
           </Link>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#A89E91]">
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#A89E91]">
             A luxury house dedicated to authentic Pakistani designer suits, hand-embroidered
             bridal couture, and fine ladies&apos; apparel crafted with heritage artistry.
           </p>
@@ -140,10 +140,9 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar with Developed by Zarnetic */}
+      {/* Bottom Bar with Centered Developed by Zarnetic */}
       <div className="border-t border-[#24201B]">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-[#8B8175] sm:flex-row sm:px-6 lg:px-8">
-          <p>© {new Date().getFullYear()} MKT Trading. All rights reserved.</p>
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-2 px-4 py-6 text-center text-xs text-[#8B8175] sm:px-6 lg:px-8">
           <p>
             Developed by{" "}
             <a
@@ -154,6 +153,9 @@ export function Footer() {
             >
               Zarnetic
             </a>
+          </p>
+          <p className="text-[11px] text-[#6E665C]">
+            © {new Date().getFullYear()} MKT Trading. All rights reserved.
           </p>
         </div>
       </div>
