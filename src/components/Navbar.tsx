@@ -38,7 +38,7 @@ export function Navbar() {
         <span className="font-semibold text-[#C5A059]">MKT10</span>
       </div>
 
-      <div className="mx-auto grid max-w-7xl grid-cols-3 items-center px-4 py-2.5 sm:px-6 lg:px-8">
+      <div className="relative mx-auto flex min-h-[76px] max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:grid lg:grid-cols-3 lg:px-8">
         {/* Left: Mobile Menu / Desktop Links */}
         <div className="flex items-center">
           <button
@@ -62,14 +62,14 @@ export function Navbar() {
           </nav>
         </div>
 
-        {/* Center: Prominent MKT Trading Crest Logo */}
-        <div className="flex justify-center">
-          <Link href="/" className="group flex items-center justify-center py-0.5">
+        {/* Center: Prominent MKT Trading Crest Logo (dead-center on mobile & desktop) */}
+        <div className="pointer-events-none absolute inset-x-0 flex justify-center lg:pointer-events-auto lg:static">
+          <Link href="/" className="pointer-events-auto group flex items-center justify-center py-0.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo.png"
               alt="MKT Trading"
-              className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-20"
+              className="h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-16 lg:h-20"
             />
           </Link>
         </div>

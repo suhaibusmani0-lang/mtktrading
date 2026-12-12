@@ -22,6 +22,11 @@ export const metadata: Metadata = {
   title: "MKT Trading | Authentic Pakistani Suits & Ladies Couture",
   description:
     "Luxury fashion house offering handcrafted Pakistani designer suits, bridal formals, luxury chiffon, velvet, and lawn pret.",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({
